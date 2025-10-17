@@ -1,0 +1,119 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "blocks": [
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "properties": {
+                        "cache_duration": "none"
+                    },
+                    "template": "\ueb99 {{ if ne .UserName \"root\" }}{{ .UserName }}{{ end }}",
+                    "foreground": "#8be9fd",
+                    "type": "session",
+                    "style": "plain"
+                },
+                {
+                    "foreground": "#f8f8f2",
+                    "properties": {
+                        "folder_separator_icon": "/",
+                        "style": "full"
+                    },
+                    "style": "plain",
+                    "template": " \uf07b {{ .Path }} ",
+                    "type": "path"
+                },
+                {
+                    "foreground": "#50fa7b",
+                    "powerline_symbol": "\ue0b0",
+                    "properties": {
+                        "fetch_upstream_icon": true
+                    },
+                    "style": "plain",
+                    "template": "[{{ .HEAD }}{{ if .Staging.Changed }} \u25cf {{ .Staging.String }}</>{{ end }}{{ if .Working.Changed }} \u25cf {{ .Working.String }}{{ end }}] ",
+                    "type": "git"
+                },
+                {
+                    "properties": {
+                        "cache_duration": "none",
+                        "display_mode": "context"
+                    },
+                    "template": "(\uec16 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}) ",
+                    "foreground": "#ffb86c",
+                    "type": "python",
+                    "style": "plain"
+                },
+                {
+                    "foreground": "#3C873A",
+                    "properties": {
+                        "fetch_package_manager": true,
+                        "npm_icon": " <#cc3a3a>\ue5fa</> ",
+                        "yarn_icon": " <#348cba>\ue6a7</>"
+                    },
+                    "style": "plain",
+                    "template": "(\ued0d {{ .Full }}) ",
+                    "type": "node"
+                },
+                {
+                    "foreground": "#ec2729",
+                    "style": "plain",
+                    "template": "(\uedaf {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}) ",
+                    "type": "java"
+                },
+                {
+                    "foreground": "#0d6da8",
+                    "style": "plain",
+                    "template": "(\ue77f {{ if .Unsupported }}\uf071{{ else }}{{ .Full }}{{ end }}) ",
+                    "type": "dotnet"
+                },
+                {
+                    "foreground": "#06aad5",
+                    "style": "plain",
+                    "template": "(\uf07d3 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}) ",
+                    "type": "go"
+                },
+                {
+                    "foreground": "#055b9c",
+                    "style": "plain",
+                    "template": "(\ue64c {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }}) ",
+                    "type": "dart"
+                },
+                {
+                    "foreground": "#316ce4",
+                    "style": "plain",
+                    "template": "(\ue81d {{.Context}}{{if .Namespace}} :: {{.Namespace}}{{end}}) ",
+                    "type": "kubectl"
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "segments": [
+                {
+                    "foreground": "#cd5e42",
+                    "style": "plain",
+                    "template": "\ue3bf ",
+                    "type": "root"
+                },
+                {
+                    "properties": {
+                        "cache_duration": "none",
+                        "always_enabled": true
+                    },
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}#ef5350{{ end }}"
+                    ],
+                    "template": "$ ",
+                    "foreground": "#bd93f9",
+                    "type": "text",
+                    "style": "plain"
+                }
+            ],
+            "newline": true
+        }
+    ],
+    "version": 3,
+    "final_space": true
+}
