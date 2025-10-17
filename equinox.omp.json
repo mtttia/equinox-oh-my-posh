@@ -6,10 +6,21 @@
             "alignment": "left",
             "segments": [
                 {
+                    "foreground": "#ffffff",
+                    "properties": {
+                        "linux": "\uebc6",
+                        "macos": "\uf179",
+                        "windows": "\ue70f"
+                    },
+                    "style": "plain",
+                    "template": "{{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+                    "type": "os"
+                },
+                {
                     "properties": {
                         "cache_duration": "none"
                     },
-                    "template": "\ueb99 {{ if ne .UserName \"root\" }}{{ .UserName }}{{ end }}",
+                    "template": "{{ if ne .UserName \"root\" }}{{ .UserName }}{{ end }}",
                     "foreground": "#8be9fd",
                     "type": "session",
                     "style": "plain"

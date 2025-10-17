@@ -6,6 +6,17 @@
             "alignment": "left",
             "segments": [
                 {
+                    "foreground": "#ffffff",
+                    "properties": {
+                        "linux": "\uebc6",
+                        "macos": "\uf179",
+                        "windows": "\ue70f"
+                    },
+                    "style": "plain",
+                    "template": "{{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+                    "type": "os"
+                },
+                {
                     "properties": {
                         "cache_duration": "none"
                     },
